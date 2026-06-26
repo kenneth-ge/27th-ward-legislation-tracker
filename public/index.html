@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chicago Legislation Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Chicago Legislation Tracker</h1>
+      <p class="tagline">Federal &middot; Illinois State &middot; Cook County</p>
+    </div>
+    <div class="header-actions">
+      <button id="downloadBtn" class="btn btn-primary">⬇ Download new legislation</button>
+      <div id="status" class="status"></div>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- Column 1 -->
+    <section class="col">
+      <div class="col-head">
+        <h2>New Legislation</h2>
+        <span id="count-new" class="pill">0</span>
+      </div>
+      <div id="list-new" class="cards"></div>
+    </section>
+
+    <!-- Controls between col 1 and col 2 -->
+    <div class="controls">
+      <button id="filterBtn" class="btn btn-action" title="Use the AI rubric to keep only Chicago-related items">
+        Filter ▶
+      </button>
+      <button id="editRubricBtn" class="btn btn-ghost" title="Edit the AI filtering rubric">✎ Edit rubric</button>
+      <p class="controls-help">AI keeps items related to the City of Chicago.</p>
+    </div>
+
+    <!-- Column 2 -->
+    <section class="col">
+      <div class="col-head">
+        <h2>Chicago-Related</h2>
+        <span id="count-filtered" class="pill">0</span>
+      </div>
+      <div id="list-filtered" class="cards"></div>
+    </section>
+
+    <!-- Controls between col 2 and col 3 -->
+    <div class="controls">
+      <button id="summarizeBtn" class="btn btn-action" title="Write an AI briefing from the Chicago-related items">
+        Summarize ▶
+      </button>
+      <button id="editPromptBtn" class="btn btn-ghost" title="Edit the AI report prompt">✎ Edit prompt</button>
+      <p class="controls-help">AI writes a briefing report.</p>
+    </div>
+
+    <!-- Column 3 -->
+    <section class="col col-report">
+      <div class="col-head">
+        <h2>Report</h2>
+        <span id="report-time" class="pill pill-quiet"></span>
+      </div>
+      <div id="report" class="report markdown"></div>
+    </section>
+  </main>
+
+  <!-- Edit modal (shared by rubric + prompt) -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Edit</h3>
+      <p id="modal-help" class="modal-help"></p>
+      <textarea id="modal-text" rows="18"></textarea>
+      <div class="modal-actions">
+        <button id="modal-reset" class="btn btn-ghost">Reset to default</button>
+        <span class="spacer"></span>
+        <button id="modal-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="modal-save" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
